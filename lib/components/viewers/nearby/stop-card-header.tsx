@@ -111,7 +111,7 @@ const StopCardHeader = ({
           <FormattedMessage
             id="components.StopViewer.displayStopId"
             values={{
-              stopId: stopData.code || stopData.gtfsId,
+              stopId: stopData.code || stopData.platformCode || stopData.gtfsId,
               strong: Strong
             }}
           />
