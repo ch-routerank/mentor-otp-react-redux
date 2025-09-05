@@ -38,7 +38,7 @@ const renderDay = (homeTimezone: string, day: number): JSX.Element => {
     <React.Fragment key={day}>
       {/* If the service day is not today, add a label */}
       {!isSameDay(now, formattedDay) && (
-        <p aria-hidden className="day-label">
+        <li aria-hidden className="day-label" style={{ fontSize: 'inherit', fontWeight: 'normal' }}>
           <IconWithText Icon={Calendar}>
             <FormattedDayOfWeek
               // 'iiii' returns the long ISO day of the week (independent of browser locale).
@@ -48,7 +48,7 @@ const renderDay = (homeTimezone: string, day: number): JSX.Element => {
               }).toLowerCase()}
             />
           </IconWithText>
-        </p>
+        </li>
       )}
     </React.Fragment>
   )

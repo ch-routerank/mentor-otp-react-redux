@@ -84,13 +84,13 @@ export const IconWithText = ({
   styleProps = { display: 'contents' }
 }: IconPropsWithText): React.ReactElement => {
   return (
-    <div style={styleProps}>
+    <span style={styleProps as React.CSSProperties}>
       <StyledIconWrapperTextAlign size={size} spin={spin}>
         {Icon && <Icon />}
         {icon}
       </StyledIconWrapperTextAlign>
       <span>{children}</span>
-    </div>
+    </span>
   )
 }
 

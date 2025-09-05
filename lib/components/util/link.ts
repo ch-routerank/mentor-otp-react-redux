@@ -1,4 +1,4 @@
-import { AnchorHTMLAttributes, ComponentType } from 'react'
+import React, { AnchorHTMLAttributes, ComponentType } from 'react'
 import { connect } from 'react-redux'
 
 import { AppReduxState } from '../../util/state-types'
@@ -38,13 +38,18 @@ const mapStateToProps = (state: AppReduxState, ownProps: OwnProps) => {
         : isActive
         ? 'active'
         : className,
-    href,
-    // Remove the passed to, toParams, and tracking props from the rendered HTML.
-    to: undefined,
-    toParams: undefined,
-    tracking: undefined
+    href
   }
 }
 
-// Pass an empty object as mapDispatchToProps to remove dispatch from the rendered HTML.
-export default connect(mapStateToProps, {})(Link)
+// Use mergeProps to ensure non-DOM props are not forwarded to the <a> element.
+export default connect(
+  mapStateToProps,
+  {},
+  (stateProps, _dispatchProps, ownProps: OwnProps) => {
+    // Destructure out non-DOM props so they are not passed to the anchor tag.
+    const { to, toParams, tracking, ...restOwnProps } = ownProps
+    // State-derived props (href, className) should take precedence.
+    return { ...restOwnProps, ...stateProps }
+  }
+)(Link)
